@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMPOR REPUESTOS S.C.A. — Cotizador Oficial</title>
+  <title>IMPOR REPUESTOS S.C.A. – Cotizador Oficial</title>
   <style>
     :root {
       --azul: #0f3d7a;
       --azul-oscuro: #082347;
       --verde: #15803d;
-      --morado: #5b21b6;
+      --rojo: #b91c1c;
       --fondo: #eef2f7;
       --blanco: #ffffff;
       --borde: #cbd5e1;
@@ -24,42 +24,44 @@
 
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       background: var(--fondo);
       color: var(--texto);
       line-height: 1.45;
     }
 
     .contenedor {
-      max-width: 600px;
+      max-width: 720px;
       margin: 0 auto;
       background: var(--blanco);
       border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
       border: 1px solid var(--borde);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
 
     .cabecera {
       background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
       color: var(--blanco);
-      padding: 20px;
+      padding: 20px 18px;
       text-align: center;
     }
 
-    .cabecera .etiqueta {
+    .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       margin-bottom: 8px;
     }
 
     .cabecera h1 {
       margin: 0;
       font-size: 22px;
+      letter-spacing: 0.5px;
     }
 
     .cabecera p {
@@ -68,525 +70,256 @@
       color: #dbeafe;
     }
 
-    .cuerpo {
-      padding: 20px;
+    .seccion {
+      padding: 20px 18px;
     }
 
     .oculto {
       display: none !important;
     }
 
-    /* PASO 1: PORTADA */
-    .foto-portada {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--borde);
-      display: block;
-      margin-bottom: 14px;
+    .tarjeta-pago {
+      background: #fff5f5;
+      border: 2px solid #fecaca;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
-    .tarjeta {
+    .tarjeta-pago h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--rojo);
+    }
+
+    .img-qr {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid var(--rojo);
+      display: block;
+      margin: 0 auto 12px;
+      background: #fff;
+    }
+
+    .caja-llave {
+      background: var(--blanco);
+      border: 1.5px dashed var(--rojo);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .caja-llave strong {
+      display: block;
+      font-size: 12px;
+      color: var(--suave);
+      text-transform: uppercase;
+    }
+
+    .caja-llave span {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--rojo);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .galeria-empresa {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .galeria-empresa img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: #f8fafc;
+    }
+
+    .info-empresa {
       background: #f8fafc;
       border: 1px solid var(--borde);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 18px;
     }
 
-    .tarjeta h2,
-    .tarjeta h3 {
+    .info-empresa h3 {
       margin: 0 0 8px;
       color: var(--azul-oscuro);
+      font-size: 16px;
     }
 
-    .tarjeta ul {
+    .info-empresa ul {
       margin: 8px 0 0;
       padding-left: 18px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
-    .tarjeta li {
-      margin-bottom: 8px;
+    .info-empresa li {
+      margin-bottom: 6px;
     }
 
-    /* PASO 2: FORMULARIO Y COTIZACIÓN */
-    .campo {
-      margin-bottom: 12px;
-    }
-
-    .campo label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #0f172a;
-    }
-
-    .campo input,
-    .campo select,
-    .campo textarea {
-      width: 100%;
+    .alerta-politica {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
       padding: 10px 12px;
-      border: 1px solid var(--borde);
       border-radius: 8px;
-      font-size: 14px;
-      color: var(--texto);
-      background: var(--blanco);
-    }
-
-    .campo input:focus,
-    .campo select:focus,
-    .campo textarea:focus {
-      outline: none;
-      border-color: var(--azul);
-      box-shadow: 0 0 0 3px rgba(15, 61, 122, 0.14);
-    }
-
-    .fila-dos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .fila-dos {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .estado {
       font-size: 13px;
-      color: var(--suave);
-      margin-top: 8px;
-      min-height: 18px;
+      font-weight: 600;
+      color: #78350f;
+      margin-top: 10px;
     }
 
-    .resumen-box {
-      background: #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      white-space: pre-line;
-    }
-
-    .precios-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .precios-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .caja-precio {
-      background: var(--blanco);
-      border: 2px solid var(--borde);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .caja-precio h4 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: var(--azul-oscuro);
-    }
-
-    .valor-precio {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--verde);
-      margin: 4px 0 6px;
-    }
-
-    .detalle-extra {
-      font-size: 13px;
-      color: var(--texto);
-      white-space: pre-wrap;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-
-    /* PASO 3: PAGOS */
-    .bloque-pago {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-      text-align: center;
-    }
-
-    .bloque-pago h4 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      color: var(--azul-oscuro);
-    }
-
-    .llave-breb {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--morado);
-      margin: 6px 0 10px;
-    }
-
-    .foto-qr {
-      width: 100%;
-      max-width: 300px;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      display: block;
-      margin: 8px auto 0;
-    }
-
-    /* BOTONES */
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px;
       border: none;
       border-radius: 10px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 10px;
+      transition: opacity 0.2s;
     }
 
-    .btn-azul {
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primario {
       background: var(--azul);
       color: var(--blanco);
     }
 
-    .btn-verde {
-      background: var(--verde);
-      color: var(--blanco);
-    }
-
-    .btn-gris {
+    .btn-secundario {
       background: #e2e8f0;
-      color: #0f172a;
+      color: var(--texto);
+      margin-top: 10px;
     }
 
     .btn-whatsapp {
-      background: #16a34a;
+      background: var(--verde);
       color: var(--blanco);
+      margin-top: 12px;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--azul-oscuro);
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      font-size: 14.5px;
+      background: var(--blanco);
+      color: var(--texto);
+    }
+
+    .campo input:focus,
+    .campo textarea:focus,
+    .campo select:focus {
+      outline: none;
+      border-color: var(--azul);
+    }
+
+    .resultado-box {
+      margin-top: 20px;
+      border-top: 2px solid var(--borde);
+      padding-top: 18px;
+    }
+
+    .resumen-cliente {
+      background: #f1f5f9;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .tarjeta-opcion {
+      border: 1.5px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .tarjeta-opcion h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--azul-oscuro);
+    }
+
+    .precio-destacado {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--verde);
+      margin: 4px 0;
+    }
+
+    .detalle-opcion {
+      font-size: 13px;
+      color: var(--suave);
+      margin: 0;
+    }
+
+    .error-msg {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
   <div class="contenedor">
-    <header class="cabecera">
-      <div class="etiqueta">IMPORTACIÓN DIRECTA · EXENTOS 19% IVA (R.U.T. BRASILERO)</div>
+    <div class="cabecera">
+      <div class="badge">IMPORTACIÓN DIRECTA · EXENTOS 19% IVA (R.U.T. BRASILERO)</div>
       <h1>IMPOR REPUESTOS S.C.A.</h1>
       <p>Gerencia Comercial: Hugo Vélez · Repuestos Originales y Homologados</p>
-    </header>
+    </div>
 
-    <main class="cuerpo">
-      <!-- PASO 1: PORTADA CON FOTO DE PRESENTACIÓN Y POLÍTICAS (SIN QR) -->
-      <section id="paso-1">
+    <!-- PORTADA -->
+    <div id="vista-portada" class="seccion">
+      <div class="tarjeta-pago">
+        <h2>Medios de Pago Oficiales</h2>
         <img
-          src="IMG-20261207-WA0000.jpg"
-          alt="IMPOR REPUESTOS S.C.A."
-          class="foto-portada"
+          src="./IMG-20261207-WA0000.jpg"
+          alt="QR Empresarial Davivienda - Impor Repuestos S.C.A."
+          class="img-qr"
+          onerror="this.style.display='none'"
         />
-
-        <div class="tarjeta">
-          <h2>IMPOR REPUESTOS S.C.A.</h2>
-          <p>
-            Atención comercial directa a cargo de <strong>Hugo Vélez</strong> (Gerencia Comercial).
-            Importación y despacho de repuestos automotrices originales y homologados.
-          </p>
-          <ul>
-            <li><strong>Importación directa:</strong> Exentos del 19% de IVA (importamos con R.U.T. brasilero).</li>
-            <li><strong>Calidad garantizada:</strong> Repuestos nuevos siempre empacados de fábrica y homologados.</li>
-            <li><strong>Pago previo:</strong> Pago hecho, repuesto enviado. No manejamos pago contra entrega.</li>
-            <li><strong>Tiempos de envío:</strong> Bogotá en 1 día hábil; resto de Colombia de 3 a 4 días.</li>
-          </ul>
+        <div class="caja-llave">
+          <strong>Llave Empresarial Bre-B · QR Davivienda (Todos los bancos)</strong>
+          <span id="texto-llave">IMPOR REPUESTOS S.C.A.</span>
         </div>
+      </div>
 
-        <button type="button" id="btn-ir-cotizar" class="btn btn-azul">
-          Cotización aquí
-        </button>
-      </section>
-
-      <!-- PASO 2: FORMULARIO DEL VEHÍCULO, CONSULTA Y PRECIOS -->
-      <section id="paso-2" class="oculto">
-        <div class="tarjeta">
-          <h2>Datos del vehículo y repuesto</h2>
-
-          <form id="formulario-cotizacion">
-            <div class="fila-dos">
-              <div class="campo">
-                <label for="marca">Marca *</label>
-                <input type="text" id="marca" placeholder="Ej. Renault, BMW, Volvo..." required />
-              </div>
-              <div class="campo">
-                <label for="modelo">Modelo / Año *</label>
-                <input type="text" id="modelo" placeholder="Ej. Clio 2002, X5 2018..." required />
-              </div>
-            </div>
-
-            <div class="fila-dos">
-              <div class="campo">
-                <label for="cilindraje">Cilindraje *</label>
-                <input type="text" id="cilindraje" placeholder="Ej. 1.4, 1.6, 2.0 Turbo..." required />
-              </div>
-              <div class="campo">
-                <label for="vin">Número de chasis / VIN *</label>
-                <input type="text" id="vin" placeholder="Ej. 9FB... o WBA..." required />
-              </div>
-            </div>
-
-            <div class="fila-dos">
-              <div class="campo">
-                <label for="ciudad">Ciudad de envío *</label>
-                <input type="text" id="ciudad" placeholder="Ej. Bogotá, Cali, Medellín..." required />
-              </div>
-              <div class="campo">
-                <label for="cliente">Nombre del cliente *</label>
-                <input type="text" id="cliente" placeholder="Tu nombre completo" required />
-              </div>
-            </div>
-
-            <div class="campo">
-              <label for="repuesto">Repuesto(s) solicitado(s) *</label>
-              <textarea
-                id="repuesto"
-                rows="3"
-                placeholder="Describe el repuesto que necesitas (referencia, lado, posición, etc.)"
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" id="btn-cotizar" class="btn btn-azul">
-              Cotizar
-            </button>
-            <div id="estado-consulta" class="estado"></div>
-          </form>
-        </div>
-
-        <!-- RESULTADO DE COTIZACIÓN (ORIGINAL Y HOMOLOGADA) -->
-        <div id="bloque-resultado" class="tarjeta oculto">
-          <h3>Resultado de la cotización</h3>
-          <div id="resumen-datos" class="resumen-box"></div>
-
-          <div class="precios-grid">
-            <div class="caja-precio">
-              <h4>Repuesto Original</h4>
-              <div id="precio-original" class="valor-precio">Consultando...</div>
-              <small>Nuevo empacado de fábrica · Exento 19% IVA.</small>
-            </div>
-
-            <div class="caja-precio">
-              <h4>Repuesto Homologado</h4>
-              <div id="precio-homologada" class="valor-precio">Consultando...</div>
-              <small>Calidad homologada · Pago previo antes de envío.</small>
-            </div>
-          </div>
-
-          <div id="detalle-servidor" class="detalle-extra oculto"></div>
-
-          <div class="campo">
-            <label for="opcion-elegida">Selecciona la opción que deseas adquirir:</label>
-            <select id="opcion-elegida">
-              <option value="Repuesto Original">Repuesto Original</option>
-              <option value="Repuesto Homologado">Repuesto Homologado</option>
-              <option value="Ambas opciones">Ambas opciones</option>
-            </select>
-          </div>
-
-          <button type="button" id="btn-compra-aqui" class="btn btn-verde">
-            ¿Estás de acuerdo con la cotización? Compra aquí
-          </button>
-        </div>
-
-        <button type="button" id="btn-volver-inicio" class="btn btn-gris">
-          Volver a la portada
-        </button>
-      </section>
-
-      <!-- PASO 3: MEDIOS DE PAGO OFICIALES (SOLO AL PULSAR COMPRA AQUÍ) -->
-      <section id="paso-3" class="oculto">
-        <div class="tarjeta">
-          <h2>Medios de pago oficiales</h2>
-          <div id="resumen-compra" class="resumen-box"></div>
-
-          <p>
-            Forma exclusiva de pago: pagos desde todos los bancos del país a nombre de
-            <strong>IMPOR REPUESTOS S.C.A.</strong> Pago previo: pago hecho, repuesto enviado.
-            No manejamos pago contra entrega.
-          </p>
-
-          <div class="bloque-pago">
-            <h4>QR Empresarial Davivienda</h4>
-            <p>Escanea el código desde tu aplicación bancaria a nombre de <strong>IMPOR REPUESTOS S.C.A.</strong></p>
-            <img
-              src="1796494359228.jpg"
-              alt="QR Empresarial Davivienda — IMPOR REPUESTOS S.C.A."
-              class="foto-qr"
-            />
-          </div>
-
-          <div class="bloque-pago">
-            <h4>Llave Empresarial Bre-B</h4>
-            <div class="llave-breb">Llave: 0088008647</div>
-            <p>Titular: <strong>IMPOR REPUESTOS S.C.A.</strong></p>
-            <img
-              src="WA_1796660631673.jpg"
-              alt="Llave Empresarial Bre-B 0088008647 — IMPOR REPUESTOS S.C.A."
-              class="foto-qr"
-            />
-          </div>
-
-          <button type="button" id="btn-whatsapp" class="btn btn-whatsapp">
-            Enviar comprobante y confirmar por WhatsApp
-          </button>
-
-          <button type="button" id="btn-volver-cotizacion" class="btn btn-gris">
-            Volver a la cotización
-          </button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const API_URL = "https://api-cotizador-imporrepuestos.onrender.com/cotizar";
-    const WHATSAPP_NUMERO = "573000000000"; // Reemplaza con tu número de WhatsApp con indicativo sin +
-
-    let datosCotizacion = null;
-    let textoPrecioOriginal = "";
-    let textoPrecioHomologada = "";
-
-    function cambiarPaso(paso) {
-      document.getElementById("paso-1").classList.toggle("oculto", paso !== 1);
-      document.getElementById("paso-2").classList.toggle("oculto", paso !== 2);
-      document.getElementById("paso-3").classList.toggle("oculto", paso !== 3);
-      window.scrollTo(0, 0);
-    }
-
-    document.getElementById("btn-ir-cotizar").addEventListener("click", function () {
-      cambiarPaso(2);
-    });
-
-    document.getElementById("btn-volver-inicio").addEventListener("click", function () {
-      cambiarPaso(1);
-    });
-
-    document.getElementById("btn-volver-cotizacion").addEventListener("click", function () {
-      cambiarPaso(2);
-    });
-
-    document.getElementById("formulario-cotizacion").addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      const btnCotizar = document.getElementById("btn-cotizar");
-      const estado = document.getElementById("estado-consulta");
-      const bloqueResultado = document.getElementById("bloque-resultado");
-      const detalleServidor = document.getElementById("detalle-servidor");
-
-      datosCotizacion = {
-        marca: document.getElementById("marca").value.trim(),
-        modelo: document.getElementById("modelo").value.trim(),
-        cilindraje: document.getElementById("cilindraje").value.trim(),
-        vin: document.getElementById("vin").value.trim(),
-        ciudad: document.getElementById("ciudad").value.trim(),
-        cliente: document.getElementById("cliente").value.trim(),
-        repuesto: document.getElementById("repuesto").value.trim()
-      };
-
-      btnCotizar.disabled = true;
-      estado.textContent = "Consultando precios de repuesto Original y Homologado...";
-      bloqueResultado.classList.add("oculto");
-      detalleServidor.classList.add("oculto");
-
-      const esBogota =
-        datosCotizacion.ciudad.toLowerCase().includes("bogota") ||
-        datosCotizacion.ciudad.toLowerCase().includes("bogotá");
-      const tiempoEnvio = esBogota ? "1 día hábil" : "3 a 4 días";
-
-      document.getElementById("resumen-datos").textContent =
-        "Cliente: " + datosCotizacion.cliente + "\n" +
-        "Ciudad: " + datosCotizacion.ciudad + " (Envío estimado: " + tiempoEnvio + ")\n" +
-        "Vehículo: " + datosCotizacion.marca + " " + datosCotizacion.modelo + " — Cilindraje: " + datosCotizacion.cilindraje + "\n" +
-        "Chasis / VIN: " + datosCotizacion.vin + "\n" +
-        "Repuesto: " + datosCotizacion.repuesto;
-
-      try {
-        const respuesta = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(datosCotizacion)
-        });
-
-        const data = await respuesta.json();
-
-        textoPrecioOriginal =
-          data.precio_original ||
-          data.original ||
-          "Disponible — confirmar valor con asesor";
-        textoPrecioHomologada =
-          data.precio_homologada ||
-          data.precio_homologado ||
-          data.homologada ||
-          data.homologado ||
-          "Disponible — confirmar valor con asesor";
-
-        document.getElementById("precio-original").textContent = textoPrecioOriginal;
-        document.getElementById("precio-homologada").textContent = textoPrecioHomologada;
-
-        const extra = data.cotizacion || data.mensaje || data.respuesta || "";
-        if (extra) {
-          detalleServidor.textContent = extra;
-          detalleServidor.classList.remove("oculto");
-        }
-      } catch (error) {
-        textoPrecioOriginal = "Por confirmar con Gerencia Comercial";
-        textoPrecioHomologada = "Por confirmar con Gerencia Comercial";
-
-        document.getElementById("precio-original").textContent = textoPrecioOriginal;
-        document.getElementById("precio-homologada").textContent = textoPrecioHomologada;
-
-        detalleServidor.textContent =
-          "No se pudo conectar en este instante con el cotizador automático. Puedes avanzar a compra o solicitar confirmación directa por WhatsApp.";
-        detalleServidor.classList.remove("oculto");
-      } finally {
-        bloqueResultado.classList.remove("oculto");
-        estado.textContent = "";
-        btnCotizar.disabled = false;
-      }
-    });
-
-    document.getElementById("btn-compra-aqui").addEventListener("click", function () {
-      const opcion = document.getElementById("opcion-elegida").value;
-      const base = document.getElementById("resumen-datos").textContent;
-
-      document.getElementById("resumen-compra").textContent =
-        base +
-        "\nOpción seleccionada: " + opcion +
-        "\nOriginal: " + textoPrecioOriginal +
-        "\nHomologado: " + textoPrecioHomologada;
-
-      cambiarPaso(3);
-    });
-
-    document.getElementById("btn-whatsapp").addEventListener("click", function () {
-      const resumen = document.getElementById("resumen-compra").textContent;
-      const mensaje =
-        "Hola Hugo Vélez (IMPOR REPUESTOS S.C.A.), estoy de acuerdo con la cotización y deseo confirmar mi compra:\n\n" +
-        resumen +
-        "\n\nMedios de pago oficiales: QR Empresarial Davivienda / Llave Empresarial Bre-B 0088008647.";
-
-      window.open("https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje), "_blank");
-    });
-  </script>
-</body>
-</html>
+      <div class="galeria-empresa">
+        <img src="./1796494326928.jpg" alt="Repuestos Impor Repuestos S.C.A." onerror="this.style.display='none'" />
+        <img src="./WA_1796660636173.jpeg" alt="Despacho Zona Franca Tabatinga" onerror="this.style.
