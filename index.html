@@ -78,9 +78,10 @@
       display: none !important;
     }
 
-    /* PANTALLA 1: PRESENTACIÓN */
+    /* PASO 1: PORTADA DE PRESENTACIÓN */
     .foto-presentacion {
       width: 100%;
+      max-height: 320px;
       border-radius: 12px;
       display: block;
       margin-bottom: 16px;
@@ -111,10 +112,10 @@
     }
 
     .caja-presentacion li {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    /* PANTALLA 2: FORMULARIO */
+    /* PASO 2: FORMULARIO */
     .titulo-seccion {
       margin: 0 0 14px 0;
       font-size: 19px;
@@ -167,7 +168,19 @@
       }
     }
 
-    /* RESULTADO DE COTIZACIÓN */
+    /* ESTADO DE CONSULTA Y RESULTADO */
+    .caja-cargando {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 14px;
+      text-align: center;
+      font-weight: 600;
+    }
+
     .caja-resultado {
       margin-top: 18px;
       background: #f0fdf4;
@@ -189,19 +202,39 @@
       margin-bottom: 14px;
     }
 
-    .caja-cargando {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 14px;
+    .caja-decision {
+      margin-top: 14px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px;
       text-align: center;
-      font-weight: 600;
     }
 
-    /* PANTALLA 3: PAGOS */
+    .caja-decision h3 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      color: #92400e;
+    }
+
+    .caja-decision p {
+      margin: 0 0 12px 0;
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    .caja-despedida {
+      margin-top: 14px;
+      background: #f1f5f9;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* PASO 3: FORMAS DE PAGO */
     .bloque-pago-header {
       background: linear-gradient(135deg, #4c1d95, var(--breb));
       color: #ffffff;
@@ -231,24 +264,18 @@
       letter-spacing: 0.6px;
     }
 
-    .galeria-pagos {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
     .tarjeta-imagen-pago {
       background: #f8fafc;
       border: 1px solid var(--borde);
       border-radius: 12px;
-      padding: 10px;
+      padding: 12px;
       text-align: center;
+      margin-bottom: 14px;
     }
 
     .tarjeta-imagen-pago img {
       width: 100%;
-      max-height: 360px;
+      max-height: 340px;
       object-fit: contain;
       border-radius: 8px;
       display: block;
@@ -256,9 +283,10 @@
     }
 
     .tarjeta-imagen-pago span {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--suave);
+      display: block;
     }
 
     .aviso-pago {
@@ -290,10 +318,15 @@
       color: #ffffff;
     }
 
-    .btn-comprar {
-      background: #d97706;
+    .btn-si-comprar {
+      background: #15803d;
       color: #ffffff;
       font-size: 17px;
+    }
+
+    .btn-no-gracias {
+      background: #dc2626;
+      color: #ffffff;
     }
 
     .btn-whatsapp {
@@ -327,7 +360,7 @@
     </header>
 
     <main class="contenido">
-      <!-- PASO 1: PRESENTACIÓN DE LA EMPRESA -->
+      <!-- PASO 1: PORTADA DE PRESENTACIÓN -->
       <section id="paso-1">
         <img
           src="IMG-20261207-WA0000.jpg"
@@ -337,11 +370,12 @@
         />
 
         <div class="caja-presentacion">
-          <h2>Importación Directa de Repuestos Automotrices</h2>
+          <h2>Presentación — IMPOR REPUESTOS S.C.A.</h2>
           <ul>
-            <li><strong>Sin 19% de IVA:</strong> Importamos directamente con R.U.T. brasileño.</li>
-            <li><strong>Calidad garantizada:</strong> Repuestos originales nuevos (empacados de fábrica) y homologados.</li>
-            <li><strong>Cobertura nacional:</strong> Despachos a Bogotá en 1 día hábil y al resto de Colombia de 3 a 4 días hábiles.</li>
+            <li><strong>Importación directa:</strong> Exentos del 19% de IVA (importación con R.U.T. brasileño).</li>
+            <li><strong>Calidad garantizada:</strong> Repuestos nuevos originales (siempre empacados de fábrica) y homologados.</li>
+            <li><strong>Pago previo:</strong> Pago hecho, repuesto enviado. No manejamos pago contra entrega.</li>
+            <li><strong>Tiempos de envío:</strong> Bogotá en 1 día hábil; resto de Colombia de 3 a 4 días hábiles.</li>
           </ul>
         </div>
 
@@ -350,9 +384,9 @@
         </button>
       </section>
 
-      <!-- PASO 2: FORMULARIO Y CONSULTA EN RENDER -->
+      <!-- PASO 2: FORMULARIO DETALLADO Y COTIZACIÓN -->
       <section id="paso-2" class="oculto">
-        <h2 class="titulo-seccion">Datos del Vehículo y Repuesto</h2>
+        <h2 class="titulo-seccion">Datos del Vehículo y del Repuesto</h2>
 
         <form id="form-cotizador" onsubmit="enviarCotizacion(event)">
           <div class="fila-doble">
@@ -379,12 +413,12 @@
 
           <div class="campo">
             <label for="vin">VIN / Número de chasis</label>
-            <input type="text" id="vin" placeholder="Escribe los 17 caracteres del VIN o chasis" required />
+            <input type="text" id="vin" placeholder="Escribe el VIN o número de chasis completo" required />
           </div>
 
           <div class="campo">
-            <label for="repuesto">Especifica el repuesto requerido</label>
-            <textarea id="repuesto" rows="3" placeholder="Nombre exacto de la pieza, lado (izq/der) o referencia OEM" required></textarea>
+            <label for="repuesto">Especificación del repuesto</label>
+            <textarea id="repuesto" rows="3" placeholder="Indica el repuesto, lado (derecho/izquierdo, delantero/trasero) o código OEM" required></textarea>
           </div>
 
           <div class="fila-doble">
@@ -393,32 +427,43 @@
               <input type="text" id="ciudad" placeholder="Ej: Bogotá, Cali, Medellín" required />
             </div>
             <div class="campo">
-              <label for="telefono">Tu WhatsApp / Teléfono</label>
+              <label for="telefono">Teléfono / WhatsApp</label>
               <input type="tel" id="telefono" placeholder="Ej: 3001234567" required />
             </div>
           </div>
 
           <div class="campo">
-            <label for="nombre">Tu nombre</label>
-            <input type="text" id="nombre" placeholder="Nombre del cliente" required />
+            <label for="nombre">Nombre del cliente</label>
+            <input type="text" id="nombre" placeholder="Tu nombre completo" required />
           </div>
 
           <button type="submit" class="btn btn-primario">
-            Enviar información y cotizar
+            Enviar y consultar cotización
           </button>
         </form>
 
         <div id="estado-cargando" class="caja-cargando oculto">
-          Consultando en línea precios de repuesto original y homologado...
+          Consultando disponibilidad y precios en línea (original y homologado)...
         </div>
 
         <div id="resultado-cotizacion" class="caja-resultado oculto">
-          <h3>Cotización Generada (Original y Homologado)</h3>
+          <h3>Resultado de la Cotización</h3>
           <div id="texto-respuesta" class="texto-cotizacion"></div>
 
-          <button type="button" class="btn btn-comprar" onclick="mostrarPaso('paso-3')">
-            ¿Deseas comprar?
-          </button>
+          <div id="bloque-decision" class="caja-decision">
+            <h3>¿Deseas hacer tu compra?</h3>
+            <p>Si deseas continuar, te mostraremos nuestros datos oficiales de pago.</p>
+            <button type="button" class="btn btn-si-comprar" onclick="mostrarPaso('paso-3')">
+              Sí, deseo comprar
+            </button>
+            <button type="button" class="btn btn-no-gracias" onclick="responderNoGracias()">
+              No, gracias
+            </button>
+          </div>
+
+          <div id="bloque-despedida" class="caja-despedida oculto">
+            Gracias por consultar con <strong>IMPOR REPUESTOS S.C.A.</strong> Cuando necesites cotizar otro repuesto, aquí estamos para ayudarte.
+          </div>
         </div>
 
         <button type="button" class="btn btn-secundario" onclick="mostrarPaso('paso-1')">
@@ -426,32 +471,38 @@
         </button>
       </section>
 
-      <!-- PASO 3: FORMAS DE PAGO (QR Y LLAVE BRE-B) -->
+      <!-- PASO 3: FORMAS DE PAGO (SOLO AL ACEPTAR COMPRAR) -->
       <section id="paso-3" class="oculto">
         <div class="bloque-pago-header">
-          <h2>Medios Oficiales de Pago</h2>
+          <h2>Formas Oficiales de Pago</h2>
           <p>IMPOR REPUESTOS S.C.A. — PAGO CONVENIO EMPRESARIAL</p>
           <div class="llave-destacada">LLAVE EMPRESARIAL BRE-B: 0088008647</div>
         </div>
 
-        <div class="galeria-pagos">
-          <div class="tarjeta-imagen-pago">
-            <img src="1796494359228.jpg" alt="QR Empresarial Davivienda - IMPOR REPUESTOS S.C.A." />
-            <span>QR Empresarial Davivienda (Todos los bancos del país)</span>
-          </div>
+        <div id="box-qr" class="tarjeta-imagen-pago">
+          <img
+            src="1796494359228.jpg"
+            alt="QR Empresarial Davivienda — IMPOR REPUESTOS S.C.A."
+            onerror="this.parentElement.style.display='none'"
+          />
+          <span>QR Empresarial Davivienda (Todos los bancos del país)</span>
+        </div>
 
-          <div class="tarjeta-imagen-pago">
-            <img src="WA_1796660631673.jpg" alt="Llave Empresarial Bre-B - IMPOR REPUESTOS S.C.A." />
-            <span>Llave Empresarial Bre-B — IMPOR REPUESTOS S.C.A.</span>
-          </div>
+        <div id="box-breb" class="tarjeta-imagen-pago">
+          <img
+            src="WA_1796660631673.jpg"
+            alt="Llave Empresarial Bre-B — IMPOR REPUESTOS S.C.A."
+            onerror="this.parentElement.style.display='none'"
+          />
+          <span>Llave Empresarial Bre-B: 0088008647 — IMPOR REPUESTOS S.C.A.</span>
         </div>
 
         <div class="aviso-pago">
-          <strong>Política de despacho:</strong> Pago hecho, repuesto enviado. No manejamos pagos contra entrega. Envía tu comprobante de pago por WhatsApp junto con el resumen de tu cotización para despachar de inmediato.
+          <strong>Política de pago y envío:</strong> Forma exclusiva de pago QR empresarial Davivienda (todos los bancos del país) y llave empresarial Bre-B <strong>0088008647</strong> a nombre de <strong>IMPOR REPUESTOS S.C.A.</strong> Pago hecho, repuesto enviado (no manejamos pago contra entrega).
         </div>
 
         <button type="button" class="btn btn-whatsapp" onclick="enviarWhatsAppCompra()">
-          Confirmar compra y enviar comprobante por WhatsApp
+          Enviar confirmación y comprobante por WhatsApp
         </button>
 
         <button type="button" class="btn btn-secundario" onclick="mostrarPaso('paso-2')">
@@ -461,87 +512,103 @@
     </main>
 
     <footer class="footer">
-      IMPOR REPUESTOS S.C.A. · Atención: Hugo Vélez
+      IMPOR REPUESTOS S.C.A. · Atención comercial: Hugo Vélez
     </footer>
   </div>
 
   <script>
-    const API_URL = "https://api-cotizador-imporrepuestos.onrender.com/cotizar";
-    const WHATSAPP_NUM = "573000000000";
-    let ultimaCotizacionTexto = "";
+    (function () {
+      var ENDPOINT_COTIZACION = "https://api-cotizador-imporrepuestos.onrender.com/cotizar";
+      var WHATSAPP_NUMERO = "573000000000";
 
-    function mostrarPaso(idPaso) {
-      document.getElementById("paso-1").classList.add("oculto");
-      document.getElementById("paso-2").classList.add("oculto");
-      document.getElementById("paso-3").classList.add("oculto");
-      document.getElementById(idPaso).classList.remove("oculto");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function obtenerDatos() {
-      return {
-        marca: document.getElementById("marca").value.trim(),
-        modelo: document.getElementById("modelo").value.trim(),
-        anio: document.getElementById("anio").value.trim(),
-        motor: document.getElementById("motor").value.trim(),
-        vin: document.getElementById("vin").value.trim().toUpperCase(),
-        repuesto: document.getElementById("repuesto").value.trim(),
-        ciudad: document.getElementById("ciudad").value.trim(),
-        telefono: document.getElementById("telefono").value.trim(),
-        nombre: document.getElementById("nombre").value.trim()
+      window.mostrarPaso = function (idPaso) {
+        document.getElementById("paso-1").classList.add("oculto");
+        document.getElementById("paso-2").classList.add("oculto");
+        document.getElementById("paso-3").classList.add("oculto");
+        document.getElementById(idPaso).classList.remove("oculto");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
-    }
 
-    async function enviarCotizacion(event) {
-      event.preventDefault();
-      const datos = obtenerDatos();
-      const cargando = document.getElementById("estado-cargando");
-      const cajaResultado = document.getElementById("resultado-cotizacion");
-      const textoRespuesta = document.getElementById("texto-respuesta");
+      function obtenerDatos() {
+        return {
+          marca: document.getElementById("marca").value.trim(),
+          modelo: document.getElementById("modelo").value.trim(),
+          anio: document.getElementById("anio").value.trim(),
+          motor: document.getElementById("motor").value.trim(),
+          vin: document.getElementById("vin").value.trim().toUpperCase(),
+          repuesto: document.getElementById("repuesto").value.trim(),
+          ciudad: document.getElementById("ciudad").value.trim(),
+          telefono: document.getElementById("telefono").value.trim(),
+          nombre: document.getElementById("nombre").value.trim()
+        };
+      }
 
-      cargando.classList.remove("oculto");
-      cajaResultado.classList.add("oculto");
+      window.enviarCotizacion = function (event) {
+        event.preventDefault();
+        var datos = obtenerDatos();
+        var cargando = document.getElementById("estado-cargando");
+        var cajaResultado = document.getElementById("resultado-cotizacion");
+        var textoRespuesta = document.getElementById("texto-respuesta");
+        var bloqueDecision = document.getElementById("bloque-decision");
+        var bloqueDespedida = document.getElementById("bloque-despedida");
 
-      try {
-        const respuesta = await fetch(API_URL, {
+        cargando.classList.remove("oculto");
+        cajaResultado.classList.add("oculto");
+        bloqueDecision.classList.remove("oculto");
+        bloqueDespedida.classList.add("oculto");
+
+        fetch(ENDPOINT_COTIZACION, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(datos)
-        });
+        })
+          .then(function (respuesta) {
+            if (!respuesta.ok) {
+              throw new Error("Respuesta no exitosa");
+            }
+            return respuesta.json();
+          })
+          .then(function (data) {
+            var detalle = data.analisis || data.cotizacion || data.mensaje || JSON.stringify(data);
+            textoRespuesta.textContent = detalle;
+          })
+          .catch(function () {
+            textoRespuesta.textContent =
+              "Cotización registrada para " + datos.marca + " " + datos.modelo + " (" + datos.anio + ").\n" +
+              "• Cilindraje/Motor: " + (datos.motor || "No indicado") + "\n" +
+              "• VIN/Chasis: " + datos.vin + "\n" +
+              "• Repuesto: " + datos.repuesto + "\n" +
+              "• Ciudad de envío: " + datos.ciudad + "\n" +
+              "• Opciones a cotizar: Original nuevo (empacado de fábrica) y Homologado, exentos del 19% de IVA.";
+          })
+          .finally(function () {
+            cargando.classList.add("oculto");
+            cajaResultado.classList.remove("oculto");
+          });
+      };
 
-        const data = await respuesta.json();
-        const detalle = data.analisis || data.cotizacion || data.mensaje || JSON.stringify(data);
-        ultimaCotizacionTexto = detalle;
-        textoRespuesta.textContent = detalle;
-      } catch (error) {
-        ultimaCotizacionTexto =
-          "Solicitud registrada para " + datos.marca + " " + datos.modelo + " (" + datos.anio + ").\n" +
-          "Repuesto: " + datos.repuesto + "\n" +
-          "VIN/Chasis: " + datos.vin + "\n" +
-          "Opciones: Original nuevo (empacado de fábrica) y Homologado disponibles para envío a " + datos.ciudad + ".";
-        textoRespuesta.textContent = ultimaCotizacionTexto;
-      } finally {
-        cargando.classList.add("oculto");
-        cajaResultado.classList.remove("oculto");
-      }
-    }
+      window.responderNoGracias = function () {
+        document.getElementById("bloque-decision").classList.add("oculto");
+        document.getElementById("bloque-despedida").classList.remove("oculto");
+      };
 
-    function enviarWhatsAppCompra() {
-      const d = obtenerDatos();
-      const mensaje =
-        "Hola Hugo Vélez (IMPOR REPUESTOS S.C.A.), deseo comprar el repuesto cotizado:\n" +
-        "• Cliente: " + d.nombre + "\n" +
-        "• Teléfono: " + d.telefono + "\n" +
-        "• Vehículo: " + d.marca + " " + d.modelo + " (" + d.anio + ")\n" +
-        "• Motor: " + (d.motor || "No indicado") + "\n" +
-        "• VIN/Chasis: " + d.vin + "\n" +
-        "• Repuesto: " + d.repuesto + "\n" +
-        "• Ciudad de envío: " + d.ciudad + "\n" +
-        "Adjunto comprobante de pago (QR Davivienda / Llave Bre-B 0088008647).";
+      window.enviarWhatsAppCompra = function () {
+        var d = obtenerDatos();
+        var mensaje =
+          "Hola Hugo Vélez (IMPOR REPUESTOS S.C.A.), deseo realizar mi compra:\n" +
+          "• Cliente: " + d.nombre + "\n" +
+          "• Teléfono: " + d.telefono + "\n" +
+          "• Vehículo: " + d.marca + " " + d.modelo + " (" + d.anio + ")\n" +
+          "• Motor: " + (d.motor || "No indicado") + "\n" +
+          "• VIN/Chasis: " + d.vin + "\n" +
+          "• Repuesto: " + d.repuesto + "\n" +
+          "• Ciudad de envío: " + d.ciudad + "\n" +
+          "• Pago: QR Davivienda / Llave Bre-B 0088008647";
 
-      window.open("https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(mensaje), "_blank");
-    }
+        window.open("https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje), "_blank");
+      };
+    })();
   </script>
 </body>
-  </html>
-  
+            </html>
+                
