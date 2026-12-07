@@ -3,231 +3,506 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMPOR REPUESTOS S.C.A. — Cotizador</title>
+  <title>IMPOR REPUESTOS S.C.A. — Cotizador Oficial de Repuestos</title>
   <style>
-    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    :root {
+      --primario: #0f3d7a;
+      --primario-oscuro: #09264d;
+      --acento: #15803d;
+      --acento-oscuro: #166534;
+      --breb-1: #4c1d95;
+      --breb-2: #7c3aed;
+      --fondo: #eef2f7;
+      --tarjeta: #ffffff;
+      --borde: #d4dce6;
+      --texto: #18202c;
+      --suave: #556070;
+      --alerta-bg: #fffbeb;
+      --alerta-borde: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
     body {
       margin: 0;
       padding: 16px;
-      background: #f2f4f8;
-      color: #1a1d24;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
     }
-    .contenedor {
-      max-width: 520px;
+
+    .app-shell {
+      max-width: 600px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      background: var(--tarjeta);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--borde);
     }
-    .tarjeta-breb {
-      background: linear-gradient(135deg, #5b21b6, #7c3aed);
+
+    .encabezado-marca {
+      background: linear-gradient(135deg, var(--primario-oscuro), var(--primario));
       color: #ffffff;
-      border-radius: 12px;
-      padding: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .encabezado-marca .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .encabezado-marca h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .encabezado-marca .subtitulo {
+      margin: 6px 0 0 0;
+      font-size: 13px;
+      color: #dce7f7;
+    }
+
+    .cuerpo-app {
+      padding: 20px;
+    }
+
+    .tarjeta-pago {
+      background: linear-gradient(135deg, var(--breb-1), var(--breb-2));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
       text-align: center;
       margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(91, 33, 182, 0.25);
     }
-    .tarjeta-breb h2 { margin: 0 0 6px 0; font-size: 20px; }
-    .tarjeta-breb p { margin: 4px 0; font-size: 13px; }
-    .codigo-breb {
-      margin-top: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 8px;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 14px;
+
+    .tarjeta-pago .titulo-breb {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
     }
-    h1 { margin: 0 0 8px 0; font-size: 22px; text-align: center; }
-    .aviso {
-      background: #fff8e7;
-      border-left: 4px solid #d97706;
-      padding: 10px 12px;
+
+    .tarjeta-pago .detalle-breb {
       font-size: 13px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      line-height: 1.4;
+      margin: 2px 0;
+      opacity: 0.95;
     }
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .btn-primario { background: #1d4ed8; color: #ffffff; }
-    .btn-secundario { background: #e5e7eb; color: #111827; margin-top: 10px; }
-    .btn-exito { background: #15803d; color: #ffffff; margin-top: 10px; }
-    .oculto { display: none; }
-    .campo { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-    input, textarea, select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    .estado {
+
+    .tarjeta-pago .llave-box {
       margin-top: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
       padding: 10px;
-      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .caja-condiciones {
+      background: var(--alerta-bg);
+      border-left: 4px solid var(--alerta-borde);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
       font-size: 13px;
-      background: #f1f5f9;
+    }
+
+    .caja-condiciones ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .caja-condiciones li {
+      margin-bottom: 5px;
+    }
+
+    .seccion-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 14px 0;
+      color: var(--primario-oscuro);
+      border-bottom: 2px solid var(--fondo);
+      padding-bottom: 8px;
+    }
+
+    .grupo-campo {
+      margin-bottom: 14px;
+    }
+
+    .grupo-campo label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--texto);
+    }
+
+    .grupo-campo input,
+    .grupo-campo select,
+    .grupo-campo textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--texto);
+      background: #ffffff;
+    }
+
+    .grupo-campo input:focus,
+    .grupo-campo select:focus,
+    .grupo-campo textarea:focus {
+      outline: none;
+      border-color: var(--primario);
+      box-shadow: 0 0 0 3px rgba(15, 61, 122, 0.14);
+    }
+
+    .rejilla-dos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .rejilla-dos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .boton {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .boton:active {
+      transform: scale(0.99);
+    }
+
+    .boton-principal {
+      background: var(--primario);
+      color: #ffffff;
+    }
+
+    .boton-principal:hover {
+      background: var(--primario-oscuro);
+    }
+
+    .boton-whatsapp {
+      background: var(--acento);
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .boton-whatsapp:hover {
+      background: var(--acento-oscuro);
+    }
+
+    .boton-secundario {
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-top: 10px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .panel-respuesta {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      font-size: 13px;
+      white-space: pre-line;
       word-break: break-word;
+    }
+
+    .pie-pagina {
+      background: #f8fafc;
+      border-top: 1px solid var(--borde);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--suave);
     }
   </style>
 </head>
 <body>
-  <div class="contenedor">
-    <!-- PANTALLA 1: INICIO -->
-    <div id="pantalla-inicio">
-      <div class="tarjeta-breb">
-        <h2>Bre-B</h2>
-        <p>IMPOR REPUESTOS S.C.A. — PAGO CONVENIO EMPRESARIAL</p>
-        <div class="codigo-breb">BRE-B 0088008647</div>
-      </div>
-
+  <div class="app-shell">
+    <header class="encabezado-marca">
+      <div class="badge">IMPORTACIÓN DIRECTA · SIN IVA (R.U.T. BRASILERO)</div>
       <h1>IMPOR REPUESTOS S.C.A.</h1>
-      <div class="aviso">
-        <strong>Importación Directa:</strong> Repuestos originales y homologados exentos del 19% de IVA (importación con R.U.T. brasileño). Pago previo antes de despacho (QR empresarial Davivienda / Bre-B).
-      </div>
+      <p class="subtitulo">Atención comercial: Hugo Vélez · Repuestos originales y homologados</p>
+    </header>
 
-      <button type="button" id="btn-ir-cotizar" class="btn btn-primario">
-        Cotizar repuesto ahora
-      </button>
-    </div>
+    <main class="cuerpo-app">
+      <!-- PANTALLA 1: BIENVENIDA, PAGO Y CONDICIONES -->
+      <section id="vista-inicio">
+        <div class="tarjeta-pago">
+          <p class="titulo-breb">Bre-B</p>
+          <p class="detalle-breb">IMPOR REPUESTOS S.C.A. — PAGO CONVENIO EMPRESARIAL</p>
+          <p class="detalle-breb">QR empresarial Davivienda (todos los bancos del país) y llave empresarial Bre-B</p>
+          <div class="llave-box">LLAVE EMPRESARIAL BRE-B: 0088008647</div>
+        </div>
 
-    <!-- PANTALLA 2: FORMULARIO DE COTIZACIÓN -->
-    <div id="pantalla-cotizar" class="oculto">
-      <h1>Cotizar Repuesto</h1>
+        <div class="caja-condiciones">
+          <strong>Condiciones comerciales importantes:</strong>
+          <ul>
+            <li><strong>Exentos del 19% de IVA:</strong> importación directa con R.U.T. brasileño.</li>
+            <li><strong>Pago previo:</strong> pago hecho, repuesto enviado. No manejamos pago contra entrega.</li>
+            <li><strong>Repuestos nuevos:</strong> los repuestos nuevos originales no se manejan desempacados.</li>
+            <li><strong>Envíos nacionales:</strong> Bogotá en 1 día hábil; otras ciudades de Colombia de 3 a 4 días hábiles.</li>
+          </ul>
+        </div>
 
-      <div class="campo">
-        <label for="marca">Marca y modelo del vehículo</label>
-        <input type="text" id="marca" placeholder="Ej: Renault Clio / BMW / Volvo / Toyota" />
-      </div>
+        <button type="button" id="btn-abrir-cotizador" class="boton boton-principal">
+          Cotizar repuesto ahora
+        </button>
+      </section>
 
-      <div class="campo">
-        <label for="anio">Año</label>
-        <input type="text" id="anio" placeholder="Ej: 2018" />
-      </div>
+      <!-- PANTALLA 2: FORMULARIO DETALLADO DE COTIZACIÓN -->
+      <section id="vista-cotizador" class="oculto">
+        <h2 class="seccion-titulo">Formulario de Cotización de Repuestos</h2>
 
-      <div class="campo">
-        <label for="repuesto">Repuesto o parte requerida</label>
-        <textarea id="repuesto" rows="3" placeholder="Escribe el nombre o referencia del repuesto"></textarea>
-      </div>
+        <form id="form-cotizacion" novalidate>
+          <div class="grupo-campo">
+            <label for="campo-nombre">Nombre completo del cliente</label>
+            <input type="text" id="campo-nombre" placeholder="Ej: Carlos Rodríguez" />
+          </div>
 
-      <div class="campo">
-        <label for="ciudad">Ciudad de envío</label>
-        <input type="text" id="ciudad" placeholder="Ej: Bogotá, Leticia, etc." />
-      </div>
+          <div class="rejilla-dos">
+            <div class="grupo-campo">
+              <label for="campo-telefono">Teléfono / WhatsApp</label>
+              <input type="tel" id="campo-telefono" placeholder="Ej: 3105551234" />
+            </div>
 
-      <button type="button" id="btn-enviar-api" class="btn btn-primario">
-        Consultar y registrar cotización
-      </button>
+            <div class="grupo-campo">
+              <label for="campo-ciudad">Ciudad de envío</label>
+              <input type="text" id="campo-ciudad" placeholder="Ej: Bogotá, Cali, Medellín, Leticia" />
+            </div>
+          </div>
 
-      <button type="button" id="btn-whatsapp" class="btn btn-exito">
-        Enviar cotización por WhatsApp
-      </button>
+          <div class="rejilla-dos">
+            <div class="grupo-campo">
+              <label for="campo-marca">Marca del vehículo</label>
+              <input type="text" id="campo-marca" placeholder="Ej: Renault, BMW, Volvo, Alfa Romeo" />
+            </div>
 
-      <button type="button" id="btn-volver" class="btn btn-secundario">
-        Volver al inicio
-      </button>
+            <div class="grupo-campo">
+              <label for="campo-modelo">Modelo y versión</label>
+              <input type="text" id="campo-modelo" placeholder="Ej: Clio Fase 2 / X1 / XC40 / 156" />
+            </div>
+          </div>
 
-      <div id="mensaje-estado" class="estado oculto"></div>
-    </div>
+          <div class="rejilla-dos">
+            <div class="grupo-campo">
+              <label for="campo-anio">Año del vehículo</label>
+              <input type="text" id="campo-anio" placeholder="Ej: 2016" />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-motor">Cilindraje / Motor</label>
+              <input type="text" id="campo-motor" placeholder="Ej: 1.6 16V / 2.0 Turbo" />
+            </div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="campo-vin">VIN / Número de chasis</label>
+            <input type="text" id="campo-vin" maxlength="25" placeholder="Escribe el VIN o número de chasis del vehículo" />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="campo-condicion">Tipo de repuesto solicitado</label>
+            <select id="campo-condicion">
+              <option value="Original nuevo (empacado de fábrica)">Original nuevo (empacado de fábrica)</option>
+              <option value="Homologado / Alterno de alta calidad">Homologado / Alterno de alta calidad</option>
+              <option value="Consultar disponibilidad original y homologado">Consultar disponibilidad original y homologado</option>
+            </select>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="campo-repuesto">Repuesto, pieza o código OEM requerido</label>
+            <textarea id="campo-repuesto" rows="3" placeholder="Describe exactamente el repuesto, lado (derecho/izquierdo, delantero/trasero) o referencia OEM"></textarea>
+          </div>
+
+          <button type="submit" id="btn-enviar-render" class="boton boton-principal">
+            Enviar y consultar en servidor (Render)
+          </button>
+
+          <button type="button" id="btn-enviar-whatsapp" class="boton boton-whatsapp">
+            Enviar cotización detallada por WhatsApp
+          </button>
+
+          <button type="button" id="btn-regresar-inicio" class="boton boton-secundario">
+            Volver a inicio
+          </button>
+        </form>
+
+        <div id="caja-estado" class="panel-respuesta oculto"></div>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      IMPOR REPUESTOS S.C.A. · Cotizador conectado a API Render
+    </footer>
   </div>
 
   <script>
     (function () {
-      var API_URL = "https://api-cotizador-imporrepuestos.onrender.com";
-      var WHATSAPP_NUMERO = "573000000000";
+      "use strict";
 
-      var pantallaInicio = document.getElementById("pantalla-inicio");
-      var pantallaCotizar = document.getElementById("pantalla-cotizar");
-      var btnIrCotizar = document.getElementById("btn-ir-cotizar");
-      var btnVolver = document.getElementById("btn-volver");
-      var btnEnviarApi = document.getElementById("btn-enviar-api");
-      var btnWhatsapp = document.getElementById("btn-whatsapp");
-      var estadoEl = document.getElementById("mensaje-estado");
+      var CONFIG = {
+        apiBaseUrl: "https://api-cotizador-imporrepuestos.onrender.com",
+        rutaCotizar: "/cotizar",
+        whatsappNumero: "573000000000",
+        empresa: "IMPOR REPUESTOS S.C.A.",
+        asesor: "Hugo Vélez",
+        llaveBreB: "0088008647"
+      };
 
-      function mostrarEstado(texto) {
-        estadoEl.textContent = texto;
-        estadoEl.classList.remove("oculto");
+      var vistaInicio = document.getElementById("vista-inicio");
+      var vistaCotizador = document.getElementById("vista-cotizador");
+      var formulario = document.getElementById("form-cotizacion");
+      var btnAbrirCotizador = document.getElementById("btn-abrir-cotizador");
+      var btnRegresarInicio = document.getElementById("btn-regresar-inicio");
+      var btnEnviarWhatsapp = document.getElementById("btn-enviar-whatsapp");
+      var cajaEstado = document.getElementById("caja-estado");
+
+      function escribirEstado(texto) {
+        if (!cajaEstado) return;
+        cajaEstado.textContent = texto;
+        cajaEstado.classList.remove("oculto");
       }
 
-      function abrirCotizador() {
-        pantallaInicio.classList.add("oculto");
-        pantallaCotizar.classList.remove("oculto");
+      function irACotizador() {
+        vistaInicio.classList.add("oculto");
+        vistaCotizador.classList.remove("oculto");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function abrirInicio() {
-        pantallaCotizar.classList.add("oculto");
-        pantallaInicio.classList.remove("oculto");
+      function irAInicio() {
+        vistaCotizador.classList.add("oculto");
+        vistaInicio.classList.remove("oculto");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function obtenerDatosFormulario() {
+      function leerValores() {
         return {
-          marca: document.getElementById("marca").value.trim(),
-          anio: document.getElementById("anio").value.trim(),
-          repuesto: document.getElementById("repuesto").value.trim(),
-          ciudad: document.getElementById("ciudad").value.trim()
+          empresa: CONFIG.empresa,
+          asesor: CONFIG.asesor,
+          nombre: document.getElementById("campo-nombre").value.trim(),
+          telefono: document.getElementById("campo-telefono").value.trim(),
+          ciudad: document.getElementById("campo-ciudad").value.trim(),
+          marca: document.getElementById("campo-marca").value.trim(),
+          modelo: document.getElementById("campo-modelo").value.trim(),
+          anio: document.getElementById("campo-anio").value.trim(),
+          motor: document.getElementById("campo-motor").value.trim(),
+          vin: document.getElementById("campo-vin").value.trim().toUpperCase(),
+          condicion: document.getElementById("campo-condicion").value,
+          repuesto: document.getElementById("campo-repuesto").value.trim()
         };
       }
 
-      if (btnIrCotizar) {
-        btnIrCotizar.addEventListener("click", abrirCotizador);
+      function armarMensajeWhatsApp(d) {
+        return [
+          "Hola " + d.asesor + " (" + d.empresa + "), solicito cotización:",
+          "• Cliente: " + (d.nombre || "No indicado"),
+          "• Teléfono: " + (d.telefono || "No indicado"),
+          "• Ciudad de envío: " + (d.ciudad || "No indicada"),
+          "• Vehículo: " + ((d.marca + " " + d.modelo).trim() || "No indicado"),
+          "• Año: " + (d.anio || "No indicado"),
+          "• Cilindraje/Motor: " + (d.motor || "No indicado"),
+          "• VIN/Chasis: " + (d.vin || "No indicado"),
+          "• Tipo de repuesto: " + d.condicion,
+          "• Repuesto/OEM: " + (d.repuesto || "No indicado")
+        ].join("\n");
       }
 
-      if (btnVolver) {
-        btnVolver.addEventListener("click", abrirInicio);
+      if (btnAbrirCotizador) {
+        btnAbrirCotizador.addEventListener("click", irACotizador);
       }
 
-      if (btnEnviarApi) {
-        btnEnviarApi.addEventListener("click", function () {
-          var datos = obtenerDatosFormulario();
-          if (!datos.repuesto) {
-            mostrarEstado("Escribe al menos el repuesto que necesitas cotizar.");
+      if (btnRegresarInicio) {
+        btnRegresarInicio.addEventListener("click", irAInicio);
+      }
+
+      if (formulario) {
+        formulario.addEventListener("submit", function (evento) {
+          evento.preventDefault();
+          var datos = leerValores();
+
+          if (!datos.repuesto && !datos.vin) {
+            escribirEstado("Por favor ingresa al menos el repuesto/OEM o el VIN/chasis antes de enviar.");
             return;
           }
-          mostrarEstado("Conectando con el servidor...");
 
-          fetch(API_URL + "/cotizar", {
+          escribirEstado("Enviando cotización a " + CONFIG.apiBaseUrl + CONFIG.rutaCotizar + " ...");
+
+          fetch(CONFIG.apiBaseUrl + CONFIG.rutaCotizar, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json"
+            },
             body: JSON.stringify(datos)
           })
-            .then(function (res) {
-              if (!res.ok) {
-                throw new Error("Estado HTTP " + res.status);
+            .then(function (respuesta) {
+              if (!respuesta.ok) {
+                throw new Error("Código HTTP " + respuesta.status);
               }
-              return res.json();
+              return respuesta.json().catch(function () {
+                return { ok: true, mensaje: "Cotización recibida por el servidor." };
+              });
             })
-            .then(function (data) {
-              mostrarEstado("Cotización enviada: " + (data.mensaje || "Recibida correctamente."));
+            .then(function (resultado) {
+              var resumen = resultado && resultado.mensaje
+                ? resultado.mensaje
+                : "Cotización enviada y registrada correctamente.";
+              escribirEstado(
+                "Respuesta del servidor:\n" +
+                resumen + "\n\n" +
+                "Resumen enviado:\n" +
+                armarMensajeWhatsApp(datos)
+              );
             })
-            .catch(function () {
-              mostrarEstado("El servidor en Render puede estar despertando o sin ruta /cotizar. Puedes enviar directo por WhatsApp.");
+            .catch(function (error) {
+              escribirEstado(
+                "No se obtuvo respuesta directa de Render (" + error.message + ").\n" +
+                "El servicio gratuito puede estar iniciando o la ruta del backend puede ser distinta.\n" +
+                "Puedes pulsar el botón verde para enviar directo por WhatsApp."
+              );
             });
         });
       }
 
-      if (btnWhatsapp) {
-        btnWhatsapp.addEventListener("click", function () {
-          var datos = obtenerDatosFormulario();
-          var texto =
-            "Hola Hugo Vélez (IMPOR REPUESTOS S.C.A.), quiero cotizar:\n" +
-            "• Vehículo: " + (datos.marca || "No indicado") + "\n" +
-            "• Año: " + (datos.anio || "No indicado") + "\n" +
-            "• Repuesto: " + (datos.repuesto || "No indicado") + "\n" +
-            "• Ciudad: " + (datos.ciudad || "No indicada");
-          var url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
-          window.open(url, "_blank");
+      if (btnEnviarWhatsapp) {
+        btnEnviarWhatsapp.addEventListener("click", function () {
+          var datos = leerValores();
+          var textoCodificado = encodeURIComponent(armarMensajeWhatsApp(datos));
+          var enlaceWa = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + textoCodificado;
+          window.open(enlaceWa, "_blank");
         });
       }
     })();
   </script>
 </body>
-</html>
+            </html>
+                
