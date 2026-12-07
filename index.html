@@ -1,229 +1,301 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impor Repuestos S.C.A. - Cotizador Oficial</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-            color: #1c1e21;
-            text-align: center;
-        }
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: #ffffff;
-            min-height: 100vh;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding-bottom: 30px;
-        }
-        .screen {
-            display: none;
-            padding: 20px;
-        }
-        .active {
-            display: block;
-        }
-        .banner {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-        h1, h2 {
-            color: #0d2c54;
-            margin-top: 0;
-        }
-        .badge-info {
-            background-color: #e8f4fd;
-            color: #0d2c54;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            margin-bottom: 15px;
-            border-left: 4px solid #0d2c54;
-            text-align: left;
-        }
-        button {
-            background-color: #198754;
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            font-size: 17px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 15px;
-            transition: background 0.2s;
-        }
-        button:hover {
-            background-color: #146c43;
-        }
-        .btn-whatsapp {
-            background-color: #25d366;
-        }
-        .btn-whatsapp:hover {
-            background-color: #1ebe57;
-        }
-        .btn-secundario {
-            background-color: #6c757d;
-            font-size: 14px;
-            padding: 10px;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 15px;
-        }
-        .radio-group {
-            display: flex;
-            justify-content: space-around;
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #ced4da;
-            margin: 8px 0;
-        }
-        .radio-group label {
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .pago-box {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 15px;
-        }
-        .pago-box img {
-            max-width: 240px;
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-        }
-        .politicas {
-            font-size: 12px;
-            color: #555;
-            text-align: left;
-            margin-top: 20px;
-            padding: 12px;
-            background: #fff3cd;
-            border-radius: 6px;
-            border: 1px solid #ffeeba;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impor Repuestos S.C.A. - Cotizador Oficial</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      color: #1c1e21;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding-bottom: 30px;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .banner {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .badge-info {
+      background-color: #eef2ff;
+      color: #1e3a8a;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+      margin-bottom: 18px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button {
+      background-color: #1677ff;
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #0958d9;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803d;
+    }
+
+    .btn-secundario {
+      background-color: #6c757d;
+    }
+
+    .btn-secundario:hover {
+      background-color: #5a6268;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      justify-content: space-around;
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ced4da;
+      margin: 10px 0 14px;
+    }
+
+    .radio-group label {
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .pago-box {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .pago-box img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 8px 0 14px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .politicas {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .politicas ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
 
-<div class="container">
     <!-- PANTALLA 1: BIENVENIDA -->
     <div id="screen1" class="screen active">
-        <img src="WA_1796660636173.jpeg" alt="Impor Repuestos S.C.A." class="banner">
-        <h2>IMPOR REPUESTOS S.C.A.</h2>
-        <p>Importación directa de repuestos originales y homologados para todas las marcas.</p>
-        <div class="badge-info">
-            <strong>Importación Directa:</strong> Repuestos exentos del 19% de IVA (importación con R.U.T. brasilero). Despachos a toda Colombia.
-        </div>
-        <button onclick="showScreen('screen2')">Cotizar repuesto ahora</button>
+      <img src="WA_1796660636173.jpeg" alt="Impor Repuestos S.C.A." class="banner">
+      <h1>IMPOR REPUESTOS S.C.A.</h1>
+      <p>Importación directa de repuestos originales y homologados para todas las marcas.</p>
+      <div class="badge-info">
+        <strong>Importación Directa:</strong> Repuestos exentos del 19% de IVA (importación con R.U.T. brasilero). Despachos a toda Colombia.
+      </div>
+      <button onclick="showScreen('screen2')">Cotizar repuesto ahora</button>
     </div>
 
     <!-- PANTALLA 2: FORMULARIO -->
     <div id="screen2" class="screen">
-        <h2>Datos del Vehículo y Repuesto</h2>
-        <input type="text" id="marca" placeholder="Marca y modelo (Ej: Renault Clio, BMW X3)" required>
+      <h2>Datos del Vehículo y Repuesto</h2>
+      <form id="formCotizacion" onsubmit="procesarCotizacion(event)">
+        <input type="text" id="marca" placeholder="Marca y modelo (Ej: Renault Clio, BMW 320i)" required>
         <input type="number" id="ano" placeholder="Año del vehículo (Ej: 2018)" required>
-        <input type="text" id="cilindraje" placeholder="Cilindraje / Motor (Ej: 1.6 16V)" required>
+        <input type="text" id="cilindraje" placeholder="Cilindraje / Motor (Ej: 1.6)" required>
         <input type="text" id="vin" placeholder="Número de chasis / VIN (Opcional)">
-        
+
         <div class="radio-group">
-            <label><input type="radio" name="calidad" value="Original" checked> Original</label>
-            <label><input type="radio" name="calidad" value="Homologado"> Homologado</label>
+          <label><input type="radio" name="calidad" value="Original" checked> Original</label>
+          <label><input type="radio" name="calidad" value="Homologado"> Homologado</label>
         </div>
 
-        <textarea id="repuesto" placeholder="Describa el repuesto que necesita..." rows="3" required></textarea>
-        
-        <button onclick="procesarCotizacion()">Solicitar cotización</button>
-        <button class="btn-secundario" onclick="showScreen('screen1')">Volver al inicio</button>
+        <textarea id="repuesto" placeholder="Describa el repuesto que necesita..." required></textarea>
+        <button type="submit">Solicitar cotización</button>
+      </form>
+      <button type="button" class="btn-secundario" onclick="showScreen('screen1')">Volver al inicio</button>
     </div>
 
     <!-- PANTALLA 3: ATENCIÓN Y MEDIOS DE PAGO -->
     <div id="screen3" class="screen">
-        <h2>Atención Comercial Directa</h2>
-        <p>Para verificar disponibilidad exacta en bodega y confirmar valor sin IVA, comuníquese directamente con nuestro gerente de ventas, <strong>Hugo Vélez</strong>.</p>
-        
-        <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar solicitud a Hugo Vélez por WhatsApp</button>
+      <h2>Atención Comercial Directa</h2>
+      <p>Para verificar disponibilidad exacta en bodega y confirmar valor sin IVA, comuníquese directamente con nuestro asesor:</p>
 
-        <div class="pago-box">
-            <h3>Medios Exclusivos de Pago</h3>
-            <p style="font-size: 13px;">A nombre de <strong>IMPOR REPUESTOS S.C.A.</strong> (Todos los bancos del país):</p>
-            
-            <p><strong>1. QR Empresarial Davivienda / Bre-B:</strong></p>
-            <img src="IMG-20261207-WA0000.jpg" alt="QR Empresarial Bre-B">
-            
-            <p><strong>2. Llave Empresarial Bre-B:</strong></p>
-            <img src="1796494326928.jpg" alt="Llave Empresarial Bre-B">
-        </div>
+      <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar solicitud a Hugo Vélez por WhatsApp</button>
 
-        <div class="politicas">
-            <strong>Condiciones Comerciales:</strong><br>
-            • Pago hecho, repuesto enviado (<strong>NO manejamos pagos contra entrega</strong>).<br>
-            • Repuestos nuevos originales van sellados de fábrica (no se manejan desempacados).<br>
-            • Tiempos de entrega: 1 día hábil a Bogotá; 3 a 4 días hábiles al resto de Colombia.
-        </div>
+      <div class="pago-box">
+        <p style="font-size: 13px; margin-top: 0;">
+          <strong>A nombre de:</strong> IMPOR REPUESTOS S.C.A. (Todos los bancos del país)
+        </p>
 
-        <button class="btn-secundario" onclick="showScreen('screen2')">Hacer otra cotización</button>
+        <p><strong>QR Empresarial Davivienda / Bre-B</strong></p>
+        <img src="IMG-20261207-WA0000.jpg" alt="QR Empresarial Davivienda Bre-B">
+
+        <p><strong>Llave Empresarial Bre-B</strong></p>
+        <img src="1796494326928.jpg" alt="Llave Empresarial Bre-B">
+      </div>
+
+      <div class="politicas">
+        <strong>Condiciones Comerciales:</strong>
+        <ul>
+          <li>Pago hecho, repuesto enviado (NO manejamos pagos contra entrega).</li>
+          <li>Repuestos nuevos originales vienen sellados de fábrica (no se manejan desempacados).</li>
+          <li>Tiempos de entrega: 1 día hábil a Bogotá; 3 a 4 días hábiles al resto de Colombia.</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-secundario" onclick="showScreen('screen1')">Cotizar otra vez</button>
     </div>
-</div>
 
-<script>
+  </div>
+
+  <script>
+    let datosCotizacion = null;
+
     function showScreen(screenId) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(screenId).classList.add('active');
-        window.scrollTo(0, 0);
+      document.querySelectorAll('.screen').forEach(function (sec) {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('active');
+      }
+      window.scrollTo(0, 0);
     }
 
-    function procesarCotizacion() {
-        const marca = document.getElementById('marca').value.trim();
-        const repuesto = document.getElementById('repuesto').value.trim();
+    function procesarCotizacion(event) {
+      if (event) {
+        event.preventDefault();
+      }
 
-        if (!marca || !repuesto) {
-            alert("Por favor ingrese al menos la marca del vehículo y el repuesto que necesita.");
-            return;
-        }
-        showScreen('screen3');
+      const marca = document.getElementById('marca').value.trim();
+      const ano = document.getElementById('ano').value.trim();
+      const cilindraje = document.getElementById('cilindraje').value.trim();
+      const vin = document.getElementById('vin').value.trim();
+      const calidadEl = document.querySelector('input[name="calidad"]:checked');
+      const calidad = calidadEl ? calidadEl.value : 'Original';
+      const repuesto = document.getElementById('repuesto').value.trim();
+
+      if (!marca || !ano || !cilindraje || !repuesto) {
+        alert('Por favor ingrese la marca, año, cilindraje y el repuesto que necesita.');
+        return;
+      }
+
+      datosCotizacion = {
+        marca: marca,
+        ano: ano,
+        cilindraje: cilindraje,
+        vin: vin || 'No especificado',
+        calidad: calidad,
+        repuesto: repuesto
+      };
+
+      showScreen('screen3');
     }
 
     function enviarWhatsApp() {
-        const marca = document.getElementById('marca').value.trim();
-        const ano = document.getElementById('ano').value.trim() || 'No especificado';
-        const cilindraje = document.getElementById('cilindraje').value.trim() || 'No especificado';
-        const vin = document.getElementById('vin').value.trim() || 'No especificado';
-        const calidad = document.querySelector('input[name="calidad"]:checked').value;
-        const repuesto = document.getElementById('repuesto').value.trim();
+      const telefono = '573000000000'; // Reemplaza con tu número de WhatsApp con indicativo 57
+      let mensaje = 'Hola Hugo Vélez, deseo cotizar un repuesto con IMPOR REPUESTOS S.C.A.';
 
-        const mensaje = `Hola Hugo Vélez, solicito cotización en IMPOR REPUESTOS S.C.A.:%0A` +
-                        `• *Vehículo:* ${marca}%0A` +
-                        `• *Año:* ${ano}%0A` +
-                        `• *Cilindraje:* ${cilindraje}%0A` +
-                        `• *VIN/Chasis:* ${vin}%0A` +
-                        `• *Calidad:* ${calidad}%0A` +
-                        `• *Repuesto:* ${repuesto}`;
+      if (datosCotizacion) {
+        mensaje =
+          'Hola Hugo Vélez, deseo cotizar con IMPOR REPUESTOS S.C.A.%0A' +
+          '• Vehículo: ' + encodeURIComponent(datosCotizacion.marca) + '%0A' +
+          '• Año: ' + encodeURIComponent(datosCotizacion.ano) + '%0A' +
+          '• Cilindraje: ' + encodeURIComponent(datosCotizacion.cilindraje) + '%0A' +
+          '• VIN/Chasis: ' + encodeURIComponent(datosCotizacion.vin) + '%0A' +
+          '• Calidad: ' + encodeURIComponent(datosCotizacion.calidad) + '%0A' +
+          '• Repuesto: ' + encodeURIComponent(datosCotizacion.repuesto);
+      } else {
+        mensaje = encodeURIComponent(mensaje);
+      }
 
-        window.location.href = `https://wa.me/573158003106?text=${mensaje}`;
+      const url = 'https://wa.me/' + telefono + '?text=' + mensaje;
+      window.open(url, '_blank');
     }
-</script>
-
+  </script>
 </body>
-  </html>
-  
+          </html>
+    
