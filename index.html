@@ -15,7 +15,6 @@
       --texto: #0f172a;
       --muted: #475569;
       --borde: #cbd5e1;
-      --acento: #eab308;
     }
 
     * {
@@ -38,7 +37,6 @@
       padding: 16px;
     }
 
-    /* PORTADA */
     .portada {
       background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
       color: #ffffff;
@@ -96,7 +94,6 @@
       border-radius: 8px;
     }
 
-    /* TARJETAS */
     .tarjeta {
       background: var(--tarjeta);
       border: 1px solid var(--borde);
@@ -141,7 +138,7 @@
       border: 1px solid var(--borde);
       border-radius: 10px;
       font-size: 0.95rem;
-      background: #fff;
+      background: #ffffff;
       color: var(--texto);
     }
 
@@ -209,7 +206,6 @@
       display: none !important;
     }
 
-    /* RESULTADO */
     .resumen-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -221,127 +217,4 @@
 
     .precios-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .precios-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .precio-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      background: #f8fafc;
-    }
-
-    .precio-etiqueta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .precio-valor {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--azul);
-      margin-bottom: 4px;
-    }
-
-    .precio-nota {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .texto-cotizacion {
-      white-space: pre-line;
-      background: #ffffff;
-      border: 1px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.92rem;
-      color: var(--texto);
-    }
-
-    /* SECCIÓN FINAL DE PAGO (QR + LLAVE BRE-B) */
-    .aviso-pago {
-      background: #fefce8;
-      border: 1px solid #facc15;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-      color: #422006;
-    }
-
-    .metodos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 600px) {
-      .metodos-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .metodo-card {
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 14px;
-      background: #f8fafc;
-      text-align: center;
-    }
-
-    .metodo-card h3 {
-      font-size: 1rem;
-      color: var(--azul-oscuro);
-      margin-bottom: 4px;
-    }
-
-    .metodo-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .foto-pago {
-      width: 100%;
-      max-height: 340px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      display: block;
-    }
-
-    .error-msg {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 12px;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="contenedor">
-    <!-- 1. PORTADA DE LA EMPRESA -->
-    <header class="portada">
-      <img
-        id="imgPortada"
-        class="portada-banner"
-        src="1796494326928.jpg"
-        alt="Portada IMPOR REPUESTOS S.C.A."
-      />
-      <div class="portada-cuerpo">
-        <span class="insignia">IMPORTACIÓN DIRECTA — R
+      
