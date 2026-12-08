@@ -217,4 +217,17 @@
 
     .precios-grid {
       display: grid;
-      
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .precios-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .precio-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 
