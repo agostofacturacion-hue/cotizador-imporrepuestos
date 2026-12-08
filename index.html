@@ -50,14 +50,10 @@
 
     .portada-banner {
       width: 100%;
-      max-height: 240px;
+      max-height: 360px;
       object-fit: cover;
-      display: none;
-      background: #061b38;
-    }
-
-    .portada-banner.visible {
       display: block;
+      background: #061b38;
     }
 
     .portada-cuerpo {
@@ -318,25 +314,12 @@
 
     .foto-pago {
       width: 100%;
-      max-height: 290px;
+      max-height: 340px;
       object-fit: contain;
       border-radius: 10px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      display: none;
-    }
-
-    .foto-pago.visible {
       display: block;
-    }
-
-    .placeholder-foto {
-      border: 2px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 24px 12px;
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 0.85rem;
     }
 
     .error-msg {
@@ -354,262 +337,11 @@
   <div class="contenedor">
     <!-- 1. PORTADA DE LA EMPRESA -->
     <header class="portada">
-      <!-- Pon aquí el nombre/ruta de tu foto de portada, ej: src="portada-impor.jpg" -->
-      <img id="imgPortada" class="portada-banner" src="" alt="Portada IMPOR REPUESTOS S.C.A." />
+      <img
+        id="imgPortada"
+        class="portada-banner"
+        src="1796494326928.jpg"
+        alt="Portada IMPOR REPUESTOS S.C.A."
+      />
       <div class="portada-cuerpo">
-        <span class="insignia">IMPORTACIÓN DIRECTA — R.U.T. BRASILERO</span>
-        <h1>IMPOR REPUESTOS S.C.A.</h1>
-        <p>Gerencia Comercial: Hugo Vélez — Repuestos automotrices originales y homologados.</p>
-        <div class="chips-politicas">
-          <span class="chip">Exentos de 19% IVA</span>
-          <span class="chip">Empacados de fábrica</span>
-          <span class="chip">Pago previo (sin contra entrega)</span>
-          <span class="chip">Envío: 1 día Bogotá / 3 a 4 días resto del país</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- 2. FORMULARIO DE COTIZACIÓN -->
-    <section class="tarjeta">
-      <h2>Solicitar cotización</h2>
-      <form id="formCotizar">
-        <div class="grid-form">
-          <div>
-            <label for="cliente">Nombre del cliente *</label>
-            <input id="cliente" name="cliente" type="text" placeholder="Ej: Jorge" required />
-          </div>
-
-          <div>
-            <label for="ciudad">Ciudad de envío *</label>
-            <input id="ciudad" name="ciudad" type="text" placeholder="Ej: Bogotá o Medellín" required />
-          </div>
-
-          <div>
-            <label for="marca">Marca del vehículo *</label>
-            <input id="marca" name="marca" type="text" placeholder="Ej: Renault" required />
-          </div>
-
-          <div>
-            <label for="modeloAno">Modelo / Año *</label>
-            <input id="modeloAno" name="modeloAno" type="text" placeholder="Ej: Clio Fase 2 2002" required />
-          </div>
-
-          <div>
-            <label for="cilindraje">Cilindraje</label>
-            <input id="cilindraje" name="cilindraje" type="text" placeholder="Ej: 1.4" />
-          </div>
-
-          <div>
-            <label for="vin">Número de chasis / VIN</label>
-            <input id="vin" name="vin" type="text" placeholder="Opcional" />
-          </div>
-
-          <div>
-            <label for="calidad">Calidad preferida</label>
-            <select id="calidad" name="calidad">
-              <option value="Original / Homologado">Original y Homologado</option>
-              <option value="Original">Solo Original</option>
-              <option value="Homologado">Solo Homologado</option>
-            </select>
-          </div>
-
-          <div class="campo-completo">
-            <label for="repuesto">Repuesto solicitado *</label>
-            <textarea id="repuesto" name="repuesto" placeholder="Ej: Culata nueva original u homologada" required></textarea>
-          </div>
-        </div>
-
-        <button id="btnCotizar" type="submit" class="btn btn-primario">
-          Calcular cotización
-        </button>
-        <div id="errorBox" class="error-msg oculto"></div>
-      </form>
-    </section>
-
-    <!-- 3. RESULTADO DE LA COTIZACIÓN -->
-    <section id="seccionResultado" class="tarjeta oculto">
-      <h2>Resultado de la cotización</h2>
-      <div id="resumenDatos" class="resumen-box"></div>
-
-      <div class="precios-grid">
-        <div class="precio-card">
-          <div class="precio-etiqueta">Opción 1: Repuesto Original</div>
-          <div id="valorOriginal" class="precio-valor">—</div>
-          <div class="precio-nota">Nuevo empacado de fábrica · Exento 19% IVA</div>
-        </div>
-
-        <div class="precio-card">
-          <div class="precio-etiqueta">Opción 2: Repuesto Homologado</div>
-          <div id="valorHomologado" class="precio-valor">—</div>
-          <div class="precio-nota">Calidad homologada · Exento 19% IVA</div>
-        </div>
-      </div>
-
-      <div id="detalleCotizacion" class="texto-cotizacion"></div>
-
-      <button id="btnConfirmarCompra" type="button" class="btn btn-comprar">
-        Quiero comprar — Ver QR, llave Bre-B y enviar soporte
-      </button>
-    </section>
-
-    <!-- 4. SECCIÓN FINAL DE PAGO (AL CONFIRMAR COMPRA) -->
-    <section id="seccionPagoFinal" class="tarjeta oculto">
-      <h2>Medios de pago oficiales — IMPOR REPUESTOS S.C.A.</h2>
-      <div class="aviso-pago">
-        <strong>Pago previo obligatorio:</strong> No manejamos pagos contra entrega. Realiza el pago a nombre de
-        <strong>IMPOR REPUESTOS S.C.A.</strong> (desde todos los bancos del país) usando el <strong>QR empresarial Davivienda</strong>
-        o la <strong>llave empresarial Bre-B</strong> y luego envía el comprobante por WhatsApp.
-      </div>
-
-      <div class="metodos-grid">
-        <div class="metodo-card">
-          <h3>QR Empresarial Davivienda</h3>
-          <p class="metodo-sub">A nombre de IMPOR REPUESTOS S.C.A.</p>
-          <!-- Pon aquí el nombre/ruta de tu foto del QR Davivienda, ej: src="qr-davivienda.jpg" -->
-          <img id="imgQrDavivienda" class="foto-pago" src="" alt="QR Empresarial Davivienda IMPOR REPUESTOS S.C.A." />
-          <div id="phQr" class="placeholder-foto">
-            Coloca aquí la imagen del <strong>QR Empresarial Davivienda</strong> (atributo <code>src</code> en <code>#imgQrDavivienda</code>).
-          </div>
-        </div>
-
-        <div class="metodo-card">
-          <h3>Llave Empresarial Bre-B</h3>
-          <p class="metodo-sub">A nombre de IMPOR REPUESTOS S.C.A.</p>
-          <!-- Pon aquí el nombre/ruta de tu foto de la llave Bre-B, ej: src="llave-breb.jpg" -->
-          <img id="imgLlaveBreb" class="foto-pago" src="" alt="Llave Empresarial Bre-B IMPOR REPUESTOS S.C.A." />
-          <div id="phBreb" class="placeholder-foto">
-            Coloca aquí la imagen de la <strong>Llave Empresarial Bre-B</strong> (atributo <code>src</code> en <code>#imgLlaveBreb</code>).
-          </div>
-        </div>
-      </div>
-
-      <a
-        id="btnWhatsAppComprobante"
-        class="btn btn-whatsapp"
-        href="https://api.whatsapp.com/send?phone=573158003106"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Enviar comprobante y confirmar pedido por WhatsApp (315 800 3106)
-      </a>
-    </section>
-  </div>
-
-  <script>
-    // Cambia esta URL por la URL real de tu servicio en Render si es distinta
-    const API_URL = 'https://api-cotizador-imporrepuestos.onrender.com/cotizar';
-    const WHATSAPP_NUM = '573158003106';
-
-    function activarImagenSiTieneSrc(imgEl, placeholderEl) {
-      if (!imgEl) return;
-      const srcVal = (imgEl.getAttribute('src') || '').trim();
-      if (srcVal) {
-        imgEl.classList.add('visible');
-        if (placeholderEl) placeholderEl.classList.add('oculto');
-      }
-    }
-
-    activarImagenSiTieneSrc(document.getElementById('imgPortada'), null);
-    activarImagenSiTieneSrc(document.getElementById('imgQrDavivienda'), document.getElementById('phQr'));
-    activarImagenSiTieneSrc(document.getElementById('imgLlaveBreb'), document.getElementById('phBreb'));
-
-    const formCotizar = document.getElementById('formCotizar');
-    const btnCotizar = document.getElementById('btnCotizar');
-    const errorBox = document.getElementById('errorBox');
-    const seccionResultado = document.getElementById('seccionResultado');
-    const seccionPagoFinal = document.getElementById('seccionPagoFinal');
-    const btnConfirmarCompra = document.getElementById('btnConfirmarCompra');
-    const btnWhatsAppComprobante = document.getElementById('btnWhatsAppComprobante');
-
-    let ultimoEnlaceWhatsApp = '';
-
-    function armarWhatsAppRespaldo(payload, pOrig, pHomo) {
-      const msg = [
-        'Hola Hugo Velez (IMPOR REPUESTOS S.C.A.), quiero confirmar esta cotizacion y enviar soporte de pago:',
-        `Cliente: ${payload.cliente}`,
-        `Vehiculo: ${payload.marca} ${payload.modeloAno} (${payload.cilindraje || 'N/A'})`,
-        `Repuesto: ${payload.repuesto}`,
-        `Ciudad: ${payload.ciudad}`,
-        `Original: ${pOrig}`,
-        `Homologado: ${pHomo}`,
-        'Pago por QR empresarial Davivienda o llave empresarial Bre-B a nombre de IMPOR REPUESTOS S.C.A.'
-      ].join(' | ');
-      return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUM}&text=${encodeURIComponent(msg)}`;
-    }
-
-    formCotizar.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      errorBox.classList.add('oculto');
-      errorBox.textContent = '';
-      seccionPagoFinal.classList.add('oculto');
-
-      const payload = {
-        cliente: document.getElementById('cliente').value.trim(),
-        ciudad: document.getElementById('ciudad').value.trim(),
-        marca: document.getElementById('marca').value.trim(),
-        modeloAno: document.getElementById('modeloAno').value.trim(),
-        cilindraje: document.getElementById('cilindraje').value.trim(),
-        vin: document.getElementById('vin').value.trim(),
-        calidad: document.getElementById('calidad').value,
-        repuesto: document.getElementById('repuesto').value.trim()
-      };
-
-      btnCotizar.disabled = true;
-      btnCotizar.textContent = 'Calculando cotización...';
-
-      try {
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await resp.json();
-
-        if (!resp.ok || !data.ok) {
-          throw new Error(data.error || 'No se pudo generar la cotización.');
-        }
-
-        const pOrig = data.precioOriginal || data.precio_original || '$3.100.000 COP';
-        const pHomo = data.precioHomologado || data.precio_homologado || '$1.650.000 COP';
-
-        document.getElementById('resumenDatos').innerHTML = `
-          <strong>Cliente:</strong> ${payload.cliente} &nbsp;|&nbsp;
-          <strong>Ciudad:</strong> ${payload.ciudad}<br>
-          <strong>Vehículo:</strong> ${payload.marca} ${payload.modeloAno} ${payload.cilindraje ? '(' + payload.cilindraje + ')' : ''}<br>
-          <strong>Repuesto:</strong> ${payload.repuesto}
-        `;
-
-        document.getElementById('valorOriginal').textContent = pOrig;
-        document.getElementById('valorHomologado').textContent = pHomo;
-        document.getElementById('detalleCotizacion').textContent = data.cotizacion || '';
-
-        ultimoEnlaceWhatsApp =
-          data.whatsappUrl ||
-          data.urlWhatsapp ||
-          data.enlace_whatsapp ||
-          armarWhatsAppRespaldo(payload, pOrig, pHomo);
-
-        btnWhatsAppComprobante.href = ultimoEnlaceWhatsApp;
-
-        seccionResultado.classList.remove('oculto');
-        seccionResultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (err) {
-        errorBox.textContent = err.message || 'Error de conexión con el servidor.';
-        errorBox.classList.remove('oculto');
-      } finally {
-        btnCotizar.disabled = false;
-        btnCotizar.textContent = 'Calcular cotización';
-      }
-    });
-
-    btnConfirmarCompra.addEventListener('click', () => {
-      if (ultimoEnlaceWhatsApp) {
-        btnWhatsAppComprobante.href = ultimoEnlaceWhatsApp;
-      }
-      seccionPagoFinal.classList.remove('oculto');
-      seccionPagoFinal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  </script>
-</body>
-</html>
+        <span class="insignia">IMPORTACIÓN DIRECTA — R
